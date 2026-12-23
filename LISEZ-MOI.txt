@@ -37,7 +37,8 @@ Espace Agent Patron :
 
 Publication (pour information) :
 - Le fichier .github/workflows/pages.yml publie le site. Il n'envoie pas les dossiers
-  agent-expert/ (code de l'agent IA) et netlify/ (fonction serveur), qui restent seulement sur GitHub.
+  agent-expert/ (code de l'agent IA), netlify/ (fonction serveur) et outils/, qui restent
+  seulement sur GitHub.
 
 Agent Serveur (relié à Claude) :
 - Attention : cette fonction ne tourne que sur Netlify. GitHub Pages publie seulement des pages,
@@ -53,3 +54,12 @@ Agent Serveur (relié à Claude) :
 - Une fois les variables définies, un appel POST à /.netlify/functions/agent-serveur avec
   l'en-tête x-agent-token (AGENT_TOKEN) et le corps {"message": "..."} renvoie la réponse de Claude.
 - Tant que le test réel n'a pas réussi, le tableau de bord garde l'Agent Serveur « À brancher ».
+
+Vidéos TikTok (outils/tiktok/grema_tiktok.py) :
+- Fabrique des vidéos verticales aux couleurs de Grema88 (1080 x 1920, prêtes pour TikTok).
+- Appel aux vendeurs :  python3 outils/tiktok/grema_tiktok.py vendeurs appel.mp4
+- Une vidéo par produit : mettez les photos dans un dossier avec un fichier produits.json
+  (titre, prix, ville, vendeur, photo), puis :
+  python3 outils/tiktok/grema_tiktok.py produits dossier/produits.json videos/
+- Les vidéos n'ont pas de musique : ajoutez un son tendance dans l'appli TikTok.
+- Besoins : Python 3 avec Pillow, et ffmpeg. Ne mettez que de vrais produits, avec l'accord du vendeur.
