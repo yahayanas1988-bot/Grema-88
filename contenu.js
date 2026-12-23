@@ -9,7 +9,7 @@ window.GREMA88 = {
     "nom": "Grema88",
     "nomComplet": "Grema Agence 88",
     "slogan": "Des applications, des livres, des produits et des histoires du Sahel, pour l'Afrique et pour le monde.",
-    "whatsapp": "",
+    "whatsapp": "+4915219063059",
     "email": "contact.grema88@gmail.com",
     "facebook": "",
     "tiktok": "",
@@ -134,6 +134,45 @@ window.GREMA88 = {
           "accroche": "Eine Fabel über Macht und Strategie",
           "description": "Ein 5-minütiger Zeichentrickfilm auf Französisch. Der Regen bleibt aus, der See schrumpft, und Löwenkönig Kadar ruft seinen Rat auf dem Sonnenfelsen zusammen. Die Hyäne will Krieg, der Fuchs will lügen, die Eule zeigt einen anderen Weg.",
           "bouton": "Ansehen"
+        }
+      }
+    },
+    {
+      "id": "ecoute-moi-avant-de-partir",
+      "type": "livre",
+      "titre": "Écoute-moi avant de partir",
+      "accroche": "Le récit d'une traversée",
+      "description": "Le témoignage de Yahaya, parti d'Arlit au Niger : l'Algérie, la Libye, la traversée, puis l'arrivée en Europe. Un livre écrit pour les jeunes qui pensent à partir, pour leur dire ce qui les attend et qu'on peut aussi construire sa vie chez soi.",
+      "image": "",
+      "lien": "",
+      "bouton": "",
+      "prix": "",
+      "auteur": "Yahaya Nassirou Maman Grema",
+      "vendeur": "",
+      "whatsapp": "",
+      "ville": "",
+      "tags": [
+        "Témoignage",
+        "Migration",
+        "Niger"
+      ],
+      "statut": "bientot",
+      "vedette": false,
+      "traductions": {
+        "en": {
+          "titre": "Listen to me before you leave",
+          "accroche": "The story of a crossing",
+          "description": "Yahaya's testimony, from Arlit in Niger: Algeria, Libya, the crossing, then arriving in Europe. A book for young people thinking of leaving, to tell them what lies ahead and that a life can also be built at home."
+        },
+        "ar": {
+          "titre": "اسمعني قبل أن ترحل",
+          "accroche": "حكاية عبور",
+          "description": "شهادة يحيى، من أرليت في النيجر: الجزائر، ليبيا، العبور، ثم الوصول إلى أوروبا. كتاب للشباب الذين يفكّرون في الرحيل، ليعرفوا ما ينتظرهم وأنّ بناء الحياة ممكن في الوطن أيضاً."
+        },
+        "de": {
+          "titre": "Hör mir zu, bevor du gehst",
+          "accroche": "Die Geschichte einer Überfahrt",
+          "description": "Das Zeugnis von Yahaya aus Arlit im Niger: Algerien, Libyen, die Überfahrt, dann die Ankunft in Europa. Ein Buch für junge Menschen, die ans Weggehen denken, damit sie wissen, was sie erwartet, und dass man sein Leben auch zu Hause aufbauen kann."
         }
       }
     }
