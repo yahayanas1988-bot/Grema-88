@@ -96,82 +96,6 @@ window.GREMA88 = {
       }
     },
     {
-      "id": "exemple-tissu-wax",
-      "type": "produit",
-      "titre": "Pagne wax 6 yards",
-      "accroche": "Exemple de produit vendeur",
-      "description": "Exemple de fiche produit d'un vendeur. Le bouton ouvre WhatsApp avec le vendeur. Remplacez ou supprimez cet exemple dans l'Espace Grema.",
-      "image": "",
-      "lien": "",
-      "bouton": "",
-      "prix": "12 000 FCFA",
-      "auteur": "",
-      "vendeur": "Boutique exemple",
-      "whatsapp": "",
-      "ville": "Niamey",
-      "tags": [
-        "Tissu",
-        "Exemple"
-      ],
-      "statut": "disponible",
-      "vedette": false,
-      "traductions": {
-        "en": {
-          "titre": "Wax fabric, 6 yards",
-          "accroche": "Example seller product",
-          "description": "Example of a seller's product page. The button opens WhatsApp with the seller."
-        },
-        "ar": {
-          "titre": "قماش واكس 6 ياردات",
-          "accroche": "مثال لمنتج بائع",
-          "description": "مثال لصفحة منتج بائع. يفتح الزر واتساب مع البائع."
-        },
-        "de": {
-          "titre": "Wax-Stoff, 6 Yards",
-          "accroche": "Beispiel für ein Verkäuferprodukt",
-          "description": "Beispiel einer Produktseite eines Verkäufers. Der Button öffnet WhatsApp mit dem Verkäufer."
-        }
-      }
-    },
-    {
-      "id": "exemple-miel",
-      "type": "produit",
-      "titre": "Miel du Sahel, 1 litre",
-      "accroche": "Exemple de produit vendeur",
-      "description": "Deuxième exemple, pour voir le rendu de la boutique. Supprimez-le quand vos vrais vendeurs arrivent.",
-      "image": "",
-      "lien": "",
-      "bouton": "",
-      "prix": "5 000 FCFA",
-      "auteur": "",
-      "vendeur": "Ferme exemple",
-      "whatsapp": "",
-      "ville": "Zinder",
-      "tags": [
-        "Alimentation",
-        "Exemple"
-      ],
-      "statut": "disponible",
-      "vedette": false,
-      "traductions": {
-        "en": {
-          "titre": "Sahel honey, 1 litre",
-          "accroche": "Example seller product",
-          "description": "Second example to show how the shop looks."
-        },
-        "ar": {
-          "titre": "عسل الساحل، لتر واحد",
-          "accroche": "مثال لمنتج بائع",
-          "description": "مثال ثانٍ لعرض شكل المتجر."
-        },
-        "de": {
-          "titre": "Sahel-Honig, 1 Liter",
-          "accroche": "Beispiel für ein Verkäuferprodukt",
-          "description": "Zweites Beispiel, um den Shop zu zeigen."
-        }
-      }
-    },
-    {
       "id": "le-conseil-de-la-savane",
       "type": "autre",
       "titre": "Le Conseil de la Savane",
@@ -210,44 +134,6 @@ window.GREMA88 = {
           "accroche": "Eine Fabel über Macht und Strategie",
           "description": "Ein 5-minütiger Zeichentrickfilm auf Französisch. Der Regen bleibt aus, der See schrumpft, und Löwenkönig Kadar ruft seinen Rat auf dem Sonnenfelsen zusammen. Die Hyäne will Krieg, der Fuchs will lügen, die Eule zeigt einen anderen Weg.",
           "bouton": "Ansehen"
-        }
-      }
-    },
-    {
-      "id": "exemple-livre-1",
-      "type": "livre",
-      "titre": "Le titre de votre livre",
-      "accroche": "Exemple de fiche livre",
-      "description": "Ceci est un exemple. Remplacez-le par votre vrai livre dans l'Espace Grema : titre, auteur, résumé, couverture, prix et lien d'achat ou de lecture.",
-      "image": "",
-      "lien": "",
-      "bouton": "Lire un extrait",
-      "prix": "2 500 FCFA",
-      "auteur": "Grema",
-      "vendeur": "",
-      "whatsapp": "",
-      "ville": "",
-      "tags": [
-        "Roman",
-        "Exemple"
-      ],
-      "statut": "bientot",
-      "vedette": false,
-      "traductions": {
-        "en": {
-          "titre": "Your book title",
-          "accroche": "Example book page",
-          "description": "This is an example book page."
-        },
-        "ar": {
-          "titre": "عنوان كتابك",
-          "accroche": "مثال لصفحة كتاب",
-          "description": "هذه صفحة كتاب للمثال."
-        },
-        "de": {
-          "titre": "Der Titel Ihres Buches",
-          "accroche": "Beispiel einer Buchseite",
-          "description": "Dies ist eine Beispiel-Buchseite."
         }
       }
     }
