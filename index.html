@@ -167,6 +167,10 @@ section{padding-block:64px}
 .pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--sand);color:var(--fg)}
 .pill.soon{background:var(--clay);color:var(--on-clay)}
 .pill.ok{background:var(--malachite);color:var(--on-malachite)}
+a.card{text-decoration:none}
+.card.invite .stage .mat{background:linear-gradient(135deg,#1fa855,#0f6b3a)}
+.card.invite .stage svg{position:relative}
+.card.invite .card-foot span:last-child{font-weight:700}
 .empty{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--muted);border:1.5px dashed var(--line);border-radius:var(--r)}
 
 /* Couvertures générées */
@@ -610,6 +614,7 @@ html[lang="ar"] .hijri{font-family:var(--arabic);font-style:normal}
       tAll:"Tout", tProduit:"Boutique", tApp:"Applications", tLivre:"Livres", tAutre:"Vidéos",
       kProduit:"Produit", kApp:"Application", kLivre:"Livre", kAutre:"Vidéo",
       empty:"Rien ne correspond à cette recherche pour le moment.",
+      shopSoon:"La boutique ouvre bientôt", shopSoonT:"Vous êtes artisan ou commerçant au Sahel ? Mettez vos produits ici, devant des clients en français, anglais, arabe et allemand.", shopSoonBtn:"Vendre sur Grema88",
       see:"Voir", available:"Disponible", soon:"Bientôt", soonBtn:"Bientôt disponible", open:"Ouvrir", read:"Lire", watch:"Regarder",
       order:"Commander sur WhatsApp", soldBy:"Vendu par", author:"Auteur", price:"Prix", status:"Statut", city:"Ville", details:"Voir la fiche", close:"Fermer",
       waMsg:"Bonjour, je veux commander « {p} » ({x}), vu sur Grema88.",
@@ -654,6 +659,7 @@ html[lang="ar"] .hijri{font-family:var(--arabic);font-style:normal}
       tAll:"All", tProduit:"Shop", tApp:"Apps", tLivre:"Books", tAutre:"Videos",
       kProduit:"Product", kApp:"App", kLivre:"Book", kAutre:"Video",
       empty:"Nothing matches this search yet.",
+      shopSoon:"The shop opens soon", shopSoonT:"Are you a craftsperson or trader in the Sahel? Show your products here to customers in French, English, Arabic and German.", shopSoonBtn:"Sell on Grema88",
       see:"View", available:"Available", soon:"Soon", soonBtn:"Coming soon", open:"Open", read:"Read", watch:"Watch",
       order:"Order on WhatsApp", soldBy:"Sold by", author:"Author", price:"Price", status:"Status", city:"City", details:"See details", close:"Close",
       waMsg:"Hello, I would like to order \"{p}\" ({x}), seen on Grema88.",
@@ -698,6 +704,7 @@ html[lang="ar"] .hijri{font-family:var(--arabic);font-style:normal}
       tAll:"الكل", tProduit:"المتجر", tApp:"التطبيقات", tLivre:"الكتب", tAutre:"الفيديوهات",
       kProduit:"منتج", kApp:"تطبيق", kLivre:"كتاب", kAutre:"فيديو",
       empty:"لا توجد نتائج لهذا البحث حالياً.",
+      shopSoon:"المتجر يفتح قريباً", shopSoonT:"هل أنت حرفي أو تاجر في الساحل؟ اعرض منتجاتك هنا أمام زبائن بالفرنسية والإنجليزية والعربية والألمانية.", shopSoonBtn:"بِع على غريما 88",
       see:"عرض", available:"متوفّر", soon:"قريباً", soonBtn:"متوفّر قريباً", open:"فتح", read:"قراءة", watch:"مشاهدة",
       order:"اطلب عبر واتساب", soldBy:"البائع", author:"المؤلف", price:"السعر", status:"الحالة", city:"المدينة", details:"عرض التفاصيل", close:"إغلاق",
       waMsg:"مرحباً، أريد طلب «{p}» ({x})، رأيته على غريما 88.",
@@ -742,6 +749,7 @@ html[lang="ar"] .hijri{font-family:var(--arabic);font-style:normal}
       tAll:"Alle", tProduit:"Shop", tApp:"Apps", tLivre:"Bücher", tAutre:"Videos",
       kProduit:"Produkt", kApp:"App", kLivre:"Buch", kAutre:"Video",
       empty:"Zu dieser Suche gibt es noch keine Treffer.",
+      shopSoon:"Der Shop öffnet bald", shopSoonT:"Sie sind Handwerker oder Händler im Sahel? Zeigen Sie Ihre Produkte hier Kunden auf Französisch, Englisch, Arabisch und Deutsch.", shopSoonBtn:"Auf Grema88 verkaufen",
       see:"Ansehen", available:"Verfügbar", soon:"Bald", soonBtn:"Bald verfügbar", open:"Öffnen", read:"Lesen", watch:"Ansehen",
       order:"Per WhatsApp bestellen", soldBy:"Verkauft von", author:"Autor", price:"Preis", status:"Status", city:"Stadt", details:"Details ansehen", close:"Schließen",
       waMsg:"Hallo, ich möchte „{p}“ ({x}) bestellen, gesehen auf Grema88.",
@@ -880,7 +888,7 @@ html[lang="ar"] .hijri{font-family:var(--arabic);font-style:normal}
   // Catalogue
   var filtre = "tout", q = "";
   try{ filtre = localStorage.getItem("grema88-filtre") || "tout"; }catch(e){}
-  if(filtre!=="tout" && !TYPES[filtre]) filtre="tout";
+  if(filtre!=="tout" && (!TYPES[filtre] || !count[filtre])) filtre="tout";
   var tabsEl = document.getElementById("tabs"), gridEl = document.getElementById("grid");
   function drawTabs(){
     var defs=[["tout",t("tAll"),items.length]].concat(ORDER.map(function(k){ return [k,t(TYPES[k].tab),count[k]]; }));
@@ -896,8 +904,15 @@ html[lang="ar"] .hijri{font-family:var(--arabic);font-style:normal}
       if(!qq) return true;
       return [o.titre,tr(o,"titre"),tr(o,"accroche"),tr(o,"description"),o.auteur,o.vendeur,o.ville,(o.tags||[]).join(" ")].join(" ").toLowerCase().indexOf(qq) !== -1;
     });
-    if(!list.length){ gridEl.innerHTML = '<div class="empty">'+esc(t("empty"))+'</div>'; return; }
-    gridEl.innerHTML = list.map(function(o){
+    // Tant qu'aucun vrai produit n'est en ligne, une carte invite les vendeurs.
+    var invite = (!count.produit && !qq && filtre==="tout") ?
+      '<a class="card invite" href="#vendre"><div class="stage"><div class="mat"></div>'+
+      '<svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M14 22h36l-3 32H17z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M24 26v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></div>'+
+      '<div class="card-body"><div class="kind" style="--c:'+TYPES.produit.c+'"><i></i>'+esc(t("tProduit"))+'</div>'+
+      '<h3>'+esc(t("shopSoon"))+'</h3><p class="acc">'+esc(t("shopSoonT"))+'</p>'+
+      '<div class="card-foot"><span class="pill soon">'+esc(t("soon"))+'</span><span>'+esc(t("shopSoonBtn"))+' '+arrow()+'</span></div></div></a>' : '';
+    if(!list.length && !invite){ gridEl.innerHTML = '<div class="empty">'+esc(t("empty"))+'</div>'; return; }
+    gridEl.innerHTML = invite + list.map(function(o){
       var ty=typeOf(o);
       return '<button class="card" type="button" data-open="'+esc(o.id)+'"><div class="stage">'+cover(o)+'</div><div class="card-body">'+
         '<div class="kind" style="--c:'+TYPES[ty].c+'"><i></i>'+esc(t(TYPES[ty].k))+byLine(o)+'</div>'+
